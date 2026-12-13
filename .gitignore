@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Builds
+client/build/
+.netlify/
+
+# Secrets — never commit real keys (templates like .env.example are fine)
+.env
+.env.local
+.env.production
+.env.*.local
+server/.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

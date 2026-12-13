@@ -1,0 +1,28 @@
+# Netlify configuration for MedCare
+# Frontend: React app in client/ → built to client/build
+# Backend:  Express API in server/ → runs as the Netlify Function netlify/functions/api.js
+
+[build]
+  command   = "npm run build"
+  publish   = "client/build"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["mongoose", "twilio"]
+
+# All API calls go to the serverless function
+[[redirects]]
+  from   = "/api/*"
+  to     = "/.netlify/functions/api/:splat"
+  status = 200
+  force  = true
+
+# React Router: every other path loads the app
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
